@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  asistencia_bot:
+    build: .
+    container_name: asistencia_bot
+    restart: unless-stopped
+
+    # ── Variables de entorno ──────────────────────────────────────
+    env_file:
+      - .env          # copia .env.example → .env y rellena los valores
+
+    # ── Volúmenes persistentes ────────────────────────────────────
+    volumes:
+      # Carpeta donde caen los XLS exportados del biométrico.
+      # Pon los archivos aquí desde el host y el bot los detectará automáticamente.
+      - ./incoming:/app/incoming
+
+      # Base de datos SQLite — persiste entre reinicios del contenedor.
+      - ./data:/app/data
+
+      # (Opcional) Logs accesibles desde el host.
+      - ./logs:/app/logs
+
+    # ── Zona horaria y rutas internas ────────────────────────────
+    environment:
+      - TZ=America/Mexico_City
+      - DATA_DIR=/app/data
+      - WATCH_FOLDER=/app/incoming
+
+    # ── Healthcheck básico ────────────────────────────────────────
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sqlite3; sqlite3.connect('/app/data/asistencia.db').execute('SELECT 1')"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

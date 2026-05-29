@@ -1,0 +1,32 @@
+# Entorno
+.env
+*.env
+
+# Base de datos y datos de runtime
+data/
+logs/
+*.db
+*.log
+*.json
+processed_files.json
+empleadas.json
+
+# XLS entrantes (no versionar los reportes reales)
+incoming/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
