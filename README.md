@@ -1,20 +1,38 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo.svg" width="110" alt="Vanity Attendance">
+  <a href="https://soul23.mx">
+    <picture>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo_wh.png">
+      <source
+        media="(prefers-color-scheme: light)"
+        srcset="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo_blk.png">
+      <img
+        src="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo_blk.png"
+        width="110"
+        alt="Soul:23">
+    </picture>
+  </a>
 </p>
+
 <h1 align="center">Vanity Attendance</h1>
+
 <p align="center">
-  Automated biometric attendance certification — XLS parsing, Telegram confirmation, webhook reporting.
+  Certificación biométrica de asistencia automatizada — parsing XLS, confirmación por Telegram y reporting por webhook.
 </p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3a3a3a?style=flat-square&logo=python&logoColor=white">
   <img src="https://img.shields.io/badge/Telegram-3a3a3a?style=flat-square&logo=telegram&logoColor=white">
   <img src="https://img.shields.io/badge/SQLite-3a3a3a?style=flat-square&logo=sqlite&logoColor=white">
   <img src="https://img.shields.io/badge/Docker-3a3a3a?style=flat-square&logo=docker&logoColor=white">
-  <img src="https://img.shields.io/badge/Make-3a3a3a?style=flat-square&logo=make&logoColor=white">
-  <img src="https://img.shields.io/badge/Watchdog-3a3a3a?style=flat-square&logo=files&logoColor=white">
 </p>
 
 ---
+
+## Description
+
+Certificación de asistencia biométrica automatizada: vigila una carpeta por exports XLS de un terminal biométrico ZKTeco, los parsea con doble auditoría, guarda registros en SQLite, envía cada entrada a un webhook de Make/n8n, notifica a cada empleado registrado vía Telegram para confirmación y envía un reporte HTML completo de asistencia al final de cada lote.
 
 ## Overview
 
